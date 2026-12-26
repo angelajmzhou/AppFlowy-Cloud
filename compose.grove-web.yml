@@ -1,0 +1,7 @@
+services:
+  appflowy_web:
+    image: nginx
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    volumes:
+      - ../appflowy-web/docker/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../appflowy-web/dist-workspace:/usr/share/nginx/html:ro

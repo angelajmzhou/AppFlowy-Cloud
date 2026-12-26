@@ -1,0 +1,37 @@
+# Same image versions as the Pi had. AppArmor profiles cannot be loaded inside this container.
+services:
+  appflowy_web:
+    image: nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7
+    security_opt: [apparmor=unconfined]
+    restart: unless-stopped
+  redis:
+    image: redis@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
+    security_opt: [apparmor=unconfined]
+    restart: unless-stopped
+    volumes: ["redis_data:/data"]
+  appflowy_worker:
+    image: appflowyinc/appflowy_worker@sha256:26ef76c617e56e97058f9870dd9b99bf8dd8cf5d0bae4707e97363a994ead633
+    security_opt: [apparmor=unconfined]
+    restart: unless-stopped
+  appflowy_cloud:
+    image: appflowyinc/appflowy_cloud@sha256:3925f19c14d5a5fdba2896da57d3319bb79de7a1c7d6d4d0b4e5655bb0a80a6e
+    security_opt: [apparmor=unconfined]
+    restart: unless-stopped
+  gotrue:
+    image: appflowyinc/gotrue@sha256:ab57196806b202bfbdd7390f33fb4c399e3a1d96d601d1c978be025418290725
+    security_opt: [apparmor=unconfined]
+    restart: unless-stopped
+  nginx:
+    image: nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7
+    security_opt: [apparmor=unconfined]
+    restart: unless-stopped
+  postgres:
+    image: pgvector/pgvector@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
+    security_opt: [apparmor=unconfined]
+    restart: unless-stopped
+  minio:
+    image: bitnamilegacy/minio@sha256:451fe6858cb770cc9d0e77ba811ce287420f781c7c1b806a386f6896471a349c
+    security_opt: [apparmor=unconfined]
+    restart: unless-stopped
+volumes:
+  redis_data:
