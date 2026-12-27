@@ -23,7 +23,7 @@ info=request('/api/user/workspace',token=token)
 workspace=info['visiting_workspace']['workspace_id']
 def api(path,body=None):
     return request('/api/workspace/'+workspace+'/'+path,body,token)
-db=sqlite3.connect('file:'+str(root.parent/'second-brain/data/workspace.sqlite')+'?mode=ro',uri=True)
+db=sqlite3.connect('file:'+str(root.parent/'data/workspace.sqlite')+'?mode=ro',uri=True)
 docs={v['id']:v for v in (json.loads(r[0]) for r in db.execute('select json from docs'))}
 manifest=root/'.grove-map.json'
 def record():
